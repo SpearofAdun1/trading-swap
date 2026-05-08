@@ -85,15 +85,15 @@ const TradeCard = ({ tradeId }) => {
 
       <div className="grid grid-cols-3 gap-2 mb-3 text-sm">
         <div>
-          <p className="text-slate-400 text-xs">진입가</p>
+          <p className="text-slate-400 text-xs">Entry</p>
           <p className="font-mono">${entryPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}</p>
         </div>
         <div>
-          <p className="text-slate-400 text-xs">목표가</p>
+          <p className="text-slate-400 text-xs">Target</p>
           <p className="font-mono">${targetPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}</p>
         </div>
         <div>
-          <p className="text-slate-400 text-xs">현재가</p>
+          <p className="text-slate-400 text-xs">Current</p>
           <p className={`font-mono font-bold ${livePrice
             ? (isLong ? (livePrice >= entryPrice ? 'text-success' : 'text-danger') : (livePrice <= entryPrice ? 'text-success' : 'text-danger'))
             : 'text-slate-400'}`}>
@@ -106,10 +106,10 @@ const TradeCard = ({ tradeId }) => {
       <div className="mb-3">
         <div className="flex items-center justify-between text-xs mb-1">
           <span className="flex items-center gap-1 text-slate-400">
-            <Clock className="w-3 h-3" /> 남은 시간
+            <Clock className="w-3 h-3" /> Time Remaining
           </span>
           <span className={`font-mono font-bold ${isExpiring ? 'text-danger animate-pulse' : 'text-primary-400'}`}>
-            {remaining > 0 ? formatTime(remaining) : '종료'}
+            {remaining > 0 ? formatTime(remaining) : 'Ended'}
           </span>
         </div>
         <div className="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
@@ -128,7 +128,7 @@ const TradeCard = ({ tradeId }) => {
             disabled={isSettling || !livePrice}
             className="bg-primary-600 hover:bg-primary-500 text-white px-3 py-1 rounded-lg text-xs font-bold disabled:opacity-50"
           >
-            {isSettling ? '정산 중...' : '⚡ 정산하기'}
+            {isSettling ? 'Settling...' : '⚡ Settle'}
           </button>
         )}
       </div>
@@ -145,15 +145,15 @@ const ActiveTrades = () => {
   if (tradeIds.length === 0) {
     return (
       <div className="mt-8 text-center py-8 card-gradient rounded-2xl">
-        <p className="text-slate-400">활성 트레이드 없음</p>
-        <p className="text-xs text-slate-500 mt-1">트레이드를 실행하면 여기에 표시돼요</p>
+        <p className="text-slate-400">No active trades</p>
+        <p className="text-xs text-slate-500 mt-1">Your trades will appear here</p>
       </div>
     );
   }
 
   return (
     <div className="mt-8">
-      <h3 className="text-xl font-bold mb-4">활성 트레이드 ({tradeIds.length})</h3>
+      <h3 className="text-xl font-bold mb-4">Active Trades ({tradeIds.length})</h3>
       <div className="space-y-3">
         {tradeIds.map(id => (
           <TradeCard key={id} tradeId={id} />

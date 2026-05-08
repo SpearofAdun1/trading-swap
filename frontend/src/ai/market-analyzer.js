@@ -2,7 +2,7 @@ const GEMINI_MODEL = 'gemini-2.5-flash';
 
 async function callGemini(prompt) {
   const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-  if (!apiKey) throw new Error('VITE_GEMINI_API_KEY가 .env에 없습니다');
+  if (!apiKey) throw new Error('VITE_GEMINI_API_KEY is missing in .env');
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
@@ -16,7 +16,7 @@ async function callGemini(prompt) {
 
   if (!res.ok) {
     const err = await res.json();
-    throw new Error(`Gemini API 오류: ${err.error?.message || res.status}`);
+    throw new Error(`Gemini API error: ${err.error?.message || res.status}`);
   }
 
   const data = await res.json();
@@ -53,12 +53,12 @@ Respond ONLY in this exact JSON format (no markdown, no extra text):
 
 function parseResponse(text, currentPrice) {
   const jsonMatch = text.match(/\{[\s\S]*\}/);
-  if (!jsonMatch) throw new Error('JSON을 찾을 수 없습니다: ' + text.slice(0, 100));
+  if (!jsonMatch) throw new Error('No JSON found: ' + text.slice(0, 100));
 
   const parsed = JSON.parse(jsonMatch[0]);
 
   if (!parsed.direction || !parsed.bestTimer || !parsed.targetPrice) {
-    throw new Error('필수 필드 누락: ' + JSON.stringify(parsed));
+    throw new Error('Missing required fields: ' + JSON.stringify(parsed));
   }
 
   const isLong = parsed.direction === 'LONG';
@@ -87,7 +87,7 @@ export async function generateRecommendations(tokens, priceData) {
   for (const token of tokens) {
     const price = priceData[token];
     if (!price) {
-      console.warn(`${token} 가격 없음, 스킵`);
+      console.warn(`No price for ${token}, skipping`);
       continue;
     }
 
@@ -98,7 +98,7 @@ export async function generateRecommendations(tokens, priceData) {
       recommendations.push({ tokenPair: token, ...rec });
       await new Promise(r => setTimeout(r, 500));
     } catch (error) {
-      console.error(`${token} 분석 실패:`, error.message);
+      console.error(`Failed to analyze ${token}:`, error.message);
     }
   }
 

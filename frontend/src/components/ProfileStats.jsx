@@ -30,7 +30,7 @@ const ProfileStats = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-6">
         <div className="text-6xl">📊</div>
-        <p className="text-xl text-slate-300">지갑을 연결하면 통계를 볼 수 있어요</p>
+        <p className="text-xl text-slate-300">Connect your wallet to view stats</p>
         <ConnectButton />
       </div>
     );
@@ -49,10 +49,10 @@ const ProfileStats = () => {
   const winRate = totalTrades > 0 ? Math.round((wins / totalTrades) * 100) : 0;
 
   const favoriteTimer = [
-    { label: '1분', count: oneMinTrades },
-    { label: '3분', count: threeMinTrades },
-    { label: '5분', count: fiveMinTrades },
-    { label: '10분', count: tenMinTrades },
+    { label: '1min', count: oneMinTrades },
+    { label: '3min', count: threeMinTrades },
+    { label: '5min', count: fiveMinTrades },
+    { label: '10min', count: tenMinTrades },
   ].reduce((a, b) => (b.count > a.count ? b : a), { label: '-', count: 0 });
 
   // Next milestone
@@ -75,26 +75,26 @@ const ProfileStats = () => {
       <div className="card-gradient rounded-2xl p-6">
         <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
           <Trophy className="w-6 h-6 text-primary-400" />
-          트레이딩 통계
+          Trading Stats
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="stat-card text-center p-4">
             <p className="text-3xl font-bold text-primary-400">{totalTrades}</p>
-            <p className="text-sm text-slate-400 mt-1">총 트레이드</p>
+            <p className="text-sm text-slate-400 mt-1">Total Trades</p>
           </div>
           <div className="stat-card text-center p-4">
             <p className="text-3xl font-bold text-success">{winRate}%</p>
-            <p className="text-sm text-slate-400 mt-1">승률</p>
+            <p className="text-sm text-slate-400 mt-1">Win Rate</p>
           </div>
           <div className="stat-card text-center p-4">
             <p className={`text-3xl font-bold ${totalProfitPercent >= 0 ? 'text-success' : 'text-danger'}`}>
               {totalProfitPercent >= 0 ? '+' : ''}{totalProfitPercent}%
             </p>
-            <p className="text-sm text-slate-400 mt-1">총 수익률</p>
+            <p className="text-sm text-slate-400 mt-1">Total Profit</p>
           </div>
           <div className="stat-card text-center p-4">
             <p className="text-3xl font-bold text-warning">{longestWinStreak}</p>
-            <p className="text-sm text-slate-400 mt-1">최장 연승</p>
+            <p className="text-sm text-slate-400 mt-1">Best Streak</p>
           </div>
         </div>
       </div>
@@ -105,7 +105,7 @@ const ProfileStats = () => {
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-bold flex items-center gap-2">
               <Target className="w-6 h-6 text-primary-400" />
-              다음 마일스톤
+              Next Milestone
             </h3>
             <span className="text-4xl">{TIER_EMOJIS[nextTierIndex]}</span>
           </div>
@@ -123,7 +123,7 @@ const ProfileStats = () => {
           </div>
           <p className="text-slate-300 text-center">
             <span className="text-2xl font-bold text-primary-400">{remaining}</span>
-            {' '}트레이드 남았어요! 🎯
+            {' '}trades to go! 🎯
           </p>
         </div>
       )}
@@ -132,7 +132,7 @@ const ProfileStats = () => {
       <div className="card-gradient rounded-2xl p-6">
         <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
           <Award className="w-6 h-6 text-primary-400" />
-          마일스톤
+          Milestones
         </h3>
         <div className="space-y-3">
           {milestones.map((m, i) => (
@@ -141,12 +141,12 @@ const ProfileStats = () => {
                 <span className="text-3xl">{m.emoji}</span>
                 <div>
                   <p className="font-bold">{m.name}</p>
-                  <p className="text-sm text-slate-400">{m.trades} 트레이드</p>
+                  <p className="text-sm text-slate-400">{m.trades} trades</p>
                 </div>
               </div>
               {m.unlocked
-                ? <span className="text-success font-bold">✓ 달성</span>
-                : <span className="text-slate-500">미달성</span>}
+                ? <span className="text-success font-bold">✓ Unlocked</span>
+                : <span className="text-slate-500">Locked</span>}
             </div>
           ))}
         </div>
@@ -156,23 +156,23 @@ const ProfileStats = () => {
       <div className="card-gradient rounded-2xl p-6">
         <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
           <Zap className="w-6 h-6 text-primary-400" />
-          트레이딩 스타일
+          Trading Style
         </h3>
         {totalTrades === 0 ? (
-          <p className="text-slate-400 text-center py-4">아직 트레이드 기록이 없어요</p>
+          <p className="text-slate-400 text-center py-4">No trades yet</p>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: '1분', count: oneMinTrades, color: 'bg-danger' },
-                { label: '3분', count: threeMinTrades, color: 'bg-warning' },
-                { label: '5분', count: fiveMinTrades, color: 'bg-primary-400' },
-                { label: '10분', count: tenMinTrades, color: 'bg-success' },
+                { label: '1 min', count: oneMinTrades, color: 'bg-danger' },
+                { label: '3 min', count: threeMinTrades, color: 'bg-warning' },
+                { label: '5 min', count: fiveMinTrades, color: 'bg-primary-400' },
+                { label: '10 min', count: tenMinTrades, color: 'bg-success' },
               ].map(({ label, count, color }) => (
                 <div key={label} className="stat-card p-4">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm text-slate-400">{label}</span>
-                    <span className="text-sm font-bold">{count} 트레이드</span>
+                    <span className="text-sm font-bold">{count} trades</span>
                   </div>
                   <div className="w-full bg-slate-700 rounded-full h-2">
                     <div
@@ -184,7 +184,7 @@ const ProfileStats = () => {
               ))}
             </div>
             <div className="mt-4 text-center">
-              <p className="text-sm text-slate-400">선호 타이머:</p>
+              <p className="text-sm text-slate-400">Favorite Timer:</p>
               <p className="text-2xl font-bold text-primary-400">{favoriteTimer.label} ⚡</p>
             </div>
           </>
@@ -193,12 +193,12 @@ const ProfileStats = () => {
 
       {/* Special Achievements */}
       <div className="card-gradient rounded-2xl p-6">
-        <h3 className="text-xl font-bold mb-4">스페셜 업적</h3>
+        <h3 className="text-xl font-bold mb-4">Special Achievements</h3>
         <div className="space-y-2">
           {[
-            { emoji: '💎', name: 'Diamond Hands', desc: '5연승 달성', unlocked: longestWinStreak >= 5 },
-            { emoji: '📄', name: 'Paper Hands', desc: '10연패 달성', unlocked: longestLossStreak >= 10 },
-            { emoji: '⚡', name: 'Speed Demon', desc: '1분 트레이드 100회', unlocked: oneMinTrades >= 100 },
+            { emoji: '💎', name: 'Diamond Hands', desc: '5 win streak', unlocked: longestWinStreak >= 5 },
+            { emoji: '📄', name: 'Paper Hands', desc: '10 loss streak', unlocked: longestLossStreak >= 10 },
+            { emoji: '⚡', name: 'Speed Demon', desc: '100x 1min trades', unlocked: oneMinTrades >= 100 },
           ].map((a, i) => (
             <div key={i} className={`flex items-center justify-between p-3 rounded-lg ${a.unlocked ? 'bg-primary-600/20 border border-primary-600/40' : 'bg-slate-800/50'}`}>
               <div className="flex items-center gap-2">
@@ -208,7 +208,7 @@ const ProfileStats = () => {
                   <p className="text-xs text-slate-400">{a.desc}</p>
                 </div>
               </div>
-              {a.unlocked && <span className="text-success text-xs font-bold">✓ 달성</span>}
+              {a.unlocked && <span className="text-success text-xs font-bold">✓ Unlocked</span>}
             </div>
           ))}
         </div>

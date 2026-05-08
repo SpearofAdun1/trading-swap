@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-// CryptoCompare - free tier, CORS 허용
+// CryptoCompare - free tier, CORS allowed
 const CRYPTOCOMPARE_URL =
   'https://min-api.cryptocompare.com/data/pricemulti?fsyms=BTC,ETH&tsyms=USD';
 
@@ -28,7 +28,7 @@ export const useLivePrices = () => {
 
   useEffect(() => {
     fetchPrices();
-    timer.current = setInterval(fetchPrices, 30000); // 30초마다 갱신
+    timer.current = setInterval(fetchPrices, 30000); // refresh every 30s
     return () => clearInterval(timer.current);
   }, []);
 
