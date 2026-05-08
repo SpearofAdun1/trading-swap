@@ -79,7 +79,8 @@ export const useActiveTrades = () => {
 };
 
 export const useSettleTrade = () => {
-  const { writeContract, isPending } = useWriteContract();
+  const { writeContract, data: hash, isPending, error } = useWriteContract();
+  const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({ hash });
 
   const settleTrade = (tradeId, finalPrice) => {
     writeContract({
@@ -90,5 +91,5 @@ export const useSettleTrade = () => {
     });
   };
 
-  return { settleTrade, isPending };
+  return { settleTrade, isPending, isConfirming, isSuccess, error };
 };

@@ -182,35 +182,37 @@ contract TradingEngine is Ownable, ReentrancyGuard {
     function settleTrade(
         bytes32 tradeId,
         uint256 finalPrice
-    ) external onlyOwner nonReentrant {
+    ) external nonReentrant {
         Trade storage trade = trades[tradeId];
-        
+
         require(trade.isActive, "Trade not active");
         require(!trade.isSettled, "Trade already settled");
         require(block.timestamp >= trade.startTime + trade.duration, "Trade not expired");
+        require(msg.sender == trade.user || msg.sender == owner(), "Not authorized");
 
         trade.isActive = false;
         trade.isSettled = true;
         totalActiveTrades--;
 
-        // Calculate profit/loss
+        // Calculate profit/loss (avoid uint256 underflow by always subtracting smaller from larger)
         bool isWin;
         int256 profitPercent;
         uint256 payout;
+        uint256 absDiffBps;
 
-        if (trade.isLong) {
-            // Betting price goes up
-            isWin = finalPrice > trade.entryPrice;
-            profitPercent = int256(((finalPrice - trade.entryPrice) * 10000) / trade.entryPrice);
+        if (finalPrice >= trade.entryPrice) {
+            absDiffBps = ((finalPrice - trade.entryPrice) * 10000) / trade.entryPrice;
+            isWin = trade.isLong; // LONG wins when price goes up
+            profitPercent = trade.isLong ? int256(absDiffBps) : -int256(absDiffBps);
         } else {
-            // Betting price goes down
-            isWin = finalPrice < trade.entryPrice;
-            profitPercent = int256(((trade.entryPrice - finalPrice) * 10000) / trade.entryPrice);
+            absDiffBps = ((trade.entryPrice - finalPrice) * 10000) / trade.entryPrice;
+            isWin = !trade.isLong; // SHORT wins when price goes down
+            profitPercent = trade.isLong ? -int256(absDiffBps) : int256(absDiffBps);
         }
 
         if (isWin) {
-            // Calculate profit (simplified: 1:1 ratio)
-            uint256 profit = (trade.amount * uint256(profitPercent > 0 ? profitPercent : -profitPercent)) / 10000;
+            // Calculate profit (1:1 ratio with platform fee)
+            uint256 profit = (trade.amount * absDiffBps) / 10000;
             uint256 fee = (profit * platformFee) / 10000;
             payout = trade.amount + profit - fee;
         } else {
